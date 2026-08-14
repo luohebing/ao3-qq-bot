@@ -1,0 +1,21 @@
+[Unit]
+Description=AO3 Tag subscription QQ bot
+After=network-online.target mihomo.service napcat.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ao3bot
+Group=ao3bot
+WorkingDirectory=/opt/ao3-qq-bot
+EnvironmentFile=/etc/ao3-qq-bot/secrets.env
+Environment=AO3_BOT_DATA_DIR=/var/lib/ao3-qq-bot
+ExecStart=/opt/ao3-qq-bot/.venv/bin/python -m ao3_qq_bot
+Restart=on-failure
+RestartSec=15
+StateDirectory=ao3-qq-bot
+LogsDirectory=ao3-qq-bot
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

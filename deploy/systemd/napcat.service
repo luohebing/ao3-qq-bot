@@ -1,0 +1,14 @@
+[Unit]
+Description=NapCatQQ
+After=network-online.target
+
+[Service]
+User=ao3bot
+Group=ao3bot
+WorkingDirectory=/opt/napcat
+ExecStart=/opt/napcat/napcat.sh
+Restart=on-failure
+RestartSec=15
+
+[Install]
+WantedBy=multi-user.target

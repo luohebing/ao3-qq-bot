@@ -1,0 +1,44 @@
+# Copy outside the repository and replace only local placeholders.
+# Keep both ports loopback-only. Subscription URLs belong in a secret file.
+mixed-port: 7890
+allow-lan: false
+bind-address: 127.0.0.1
+mode: rule
+external-controller: 127.0.0.1:9090
+secret: <MIHOMO_API_SECRET>
+
+proxy-providers:
+  provider-a:
+    type: http
+    url: <CLASH_SUBSCRIPTION_URL_A>
+    path: ./providers/provider-a.yaml
+    interval: 21600
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 300
+      timeout: 5000
+      lazy: false
+  provider-b:
+    type: http
+    url: <CLASH_SUBSCRIPTION_URL_B>
+    path: ./providers/provider-b.yaml
+    interval: 21600
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 300
+      timeout: 5000
+      lazy: false
+
+proxy-groups:
+  - name: AO3-AUTO
+    type: fallback
+    use: [provider-a, provider-b]
+    url: https://archiveofourown.org/
+    interval: 300
+
+rules:
+  - DOMAIN-SUFFIX,archiveofourown.org,AO3-AUTO
+  - DOMAIN-SUFFIX,transformativeworks.org,AO3-AUTO
+  - MATCH,DIRECT

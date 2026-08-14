@@ -1,0 +1,13 @@
+[Unit]
+Description=Mihomo local proxy for AO3
+After=network-online.target
+
+[Service]
+User=ao3bot
+Group=ao3bot
+ExecStart=/opt/mihomo/mihomo -d /var/lib/mihomo -f /etc/mihomo/config.yaml
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
