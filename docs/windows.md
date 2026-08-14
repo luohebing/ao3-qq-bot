@@ -86,7 +86,15 @@ AZURE_TRANSLATOR_REGION=你的Azure区域（如需要）
 
 只填写 DeepL 也可以；DeepL 不可用或额度耗尽时会尝试 Azure。token 都不可用时，机器人尝试本地模型；本地模型目录不存在则直接保留原文。
 
-只有确实需要本地模型时才额外安装：
+基础安装不会安装 PyTorch、Transformers 或本地模型依赖。只有确实需要本地模型时才额外安装。
+
+NLLB：
+
+```powershell
+.\.venv-bot\Scripts\python.exe -m pip install -e ".[translation-local]"
+```
+
+TranslateGemma：
 
 ```powershell
 .\.venv-bot\Scripts\python.exe -m pip install -e ".[translation-gemma]"

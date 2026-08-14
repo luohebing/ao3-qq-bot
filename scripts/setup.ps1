@@ -18,4 +18,4 @@ if ($pythonVersion -ne '3.12') { Write-Warning 'Python 3.12 is not installed; us
 & $python[0] $python[1] -m venv .venv-bot
 & .\.venv-bot\Scripts\python -m pip install --upgrade pip
 & .\.venv-bot\Scripts\python -m pip install -e '.[dev]'
-Write-Host 'Base setup complete. No local translation model weights were installed; configure DeepL/Azure tokens in .env first.'
+Write-Host 'Base setup complete. Local translation packages and model weights were not installed; configure DeepL/Azure tokens in .env first.'

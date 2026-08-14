@@ -36,6 +36,15 @@ sudo -u ao3bot /opt/ao3-qq-bot/.venv/bin/python -m pip install --upgrade pip
 sudo -u ao3bot /opt/ao3-qq-bot/.venv/bin/pip install -e /opt/ao3-qq-bot
 ```
 
+这一步是 token-only 基础安装，不包含 PyTorch、Transformers 或本地模型依赖。确实需要本地模型时再选择一个 extra：
+
+```bash
+# NLLB
+sudo -u ao3bot /opt/ao3-qq-bot/.venv/bin/pip install -e '/opt/ao3-qq-bot[translation-local]'
+# TranslateGemma（还需要匹配 GPU/量化后端）
+sudo -u ao3bot /opt/ao3-qq-bot/.venv/bin/pip install -e '/opt/ao3-qq-bot[translation-gemma]'
+```
+
 本地翻译模型默认不安装、不下载。推荐在 `/etc/ao3-qq-bot/secrets.env` 中填写远程 token：
 
 ```dotenv

@@ -7,7 +7,7 @@
 - Windows：支持 Python 3.11/3.12，提供安装、启动、停止、重启和压缩备份入口。
 - Linux：支持 Ubuntu 22.04/24.04、Debian 12 等 systemd 环境；NapCatQQ 和 Mihomo 仍需按各自平台方式安装。
 - 数据：SQLite 订阅数据库、二分媒体和 Pixiv refresh token 可以迁移；QQ/NapCat 登录会话、Clash provider 运行状态和 GPU 模型缓存不保证跨设备可复制。
-- 翻译：默认不下载本地模型。设置 DeepL/Azure token 后，`AO3_TRANSLATION_BACKEND=auto` 会优先调用远程服务；没有可用 token 时才尝试本地模型，模型不存在则保留原文。
+- 翻译：基础安装不包含 PyTorch/Transformers，也不下载本地模型。设置 DeepL/Azure token 后，`AO3_TRANSLATION_BACKEND=auto` 会优先调用远程服务；没有可用 token 时才尝试本地模型，模型不存在则保留原文。
 
 ## Windows
 

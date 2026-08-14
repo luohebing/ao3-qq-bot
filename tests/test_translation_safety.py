@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import threading
 import time
+import tomllib
+from pathlib import Path
 
 from ao3_qq_bot.translation import LocalTranslator
 import ao3_qq_bot.translation as translation_module
@@ -90,6 +92,14 @@ def test_translation_backend_paths_are_selectable() -> None:
     gemma = Settings(AO3_TRANSLATION_BACKEND="translategemma")
     assert nllb.resolved_translation_model_dir.name == "nllb-200-distilled-600M"
     assert gemma.resolved_translation_model_dir.name == "translategemma-4b-it"
+
+
+def test_local_translation_dependencies_are_optional() -> None:
+    project = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))
+    base = "\n".join(project["project"]["dependencies"])
+    assert "transformers" not in base
+    assert "accelerate" not in base
+    assert any(item.startswith("torch") for item in project["project"]["optional-dependencies"]["translation-local"])
 
 
 def test_remote_chain_falls_from_deepl_quota_to_azure(monkeypatch) -> None:
